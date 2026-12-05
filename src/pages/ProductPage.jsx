@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { apiFetch } from '../api';
+import AddToCartButton from '../components/AddToCartButton';
 
 // Страница одного товара: /products/:id
-function ProductPage({ onAdd = () => {} }) {
+function ProductPage() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [error, setError] = useState(null);
@@ -27,7 +28,8 @@ function ProductPage({ onAdd = () => {} }) {
           {product.image && <img src={product.image} alt={product.name} />}
           <p className="product-category">Категория: {product.category}</p>
           <p>{Number(product.price)} тг / {product.unit}</p>
-          <button onClick={() => onAdd(product)}>В корзину</button>
+          {product.stock !== undefined && <p className="status">В наличии: {product.stock} {product.unit}</p>}
+          <AddToCartButton product={product} />
         </article>
       )}
     </main>

@@ -23,6 +23,7 @@ function ProductForm({ onCreated }) {
           category: form.get('category'),
           price: form.get('price'), // строка из поля: сервер приведёт её к числу
           unit: form.get('unit'),
+          stock: form.get('stock'),
         }),
       });
       formElement.reset();
@@ -49,6 +50,9 @@ function ProductForm({ onCreated }) {
 
         <label htmlFor="product-unit">Единица</label>
         <input id="product-unit" name="unit" type="text" defaultValue="кг" />
+
+        <label htmlFor="product-stock">Остаток</label>
+        <input id="product-stock" name="stock" type="number" step="1" defaultValue="0" />
 
         <ErrorMessage error={error} />
 
