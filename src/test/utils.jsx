@@ -1,13 +1,16 @@
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AuthProvider } from '../context/AuthContext';
+import { CartProvider } from '../context/CartContext';
 
-// Компоненты используют роутер (Link, useNavigate) и контекст авторизации:
+// Компоненты используют роутер (Link, useNavigate), контексты авторизации и корзины:
 // без них в тесте они упадут, поэтому рендерим внутри тех же провайдеров, что в main.jsx
 export function renderWithProviders(ui, { route = '/' } = {}) {
   return render(
     <MemoryRouter initialEntries={[route]}>
-      <AuthProvider>{ui}</AuthProvider>
+      <AuthProvider>
+        <CartProvider>{ui}</CartProvider>
+      </AuthProvider>
     </MemoryRouter>,
   );
 }
