@@ -395,3 +395,36 @@ img {
   object-fit: cover;
   border-radius: 6px;
 }
+
+/* ===== Корзина и заказы (лабораторная 13) ===== */
+.cart {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.in-cart {
+  font-size: 0.9rem;
+  color: #2e7d32;
+}
+
+.card button:disabled {
+  background: #9e9e9e;
+  cursor: not-allowed;
+}
+
+.qty {
+  white-space: nowrap;
+}
+
+.qty button {
+  min-width: 28px;
+}
+
+.order-card {
+  margin-bottom: 16px;
+}
+
+.order-card ul {
+  margin: 0;
+  padding-left: 20px;
+}

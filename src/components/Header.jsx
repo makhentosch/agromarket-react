@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 
-function Header({ cartCount = 0 }) {
+function Header() {
   const { user, isAdmin, logout } = useAuth();
+  const { count } = useCart();
 
   return (
     <header className="site-header">
@@ -12,11 +14,12 @@ function Header({ cartCount = 0 }) {
           <li><Link to="/">Каталог</Link></li>
           <li><a href="/#delivery">Доставка</a></li>
           <li><a href="/#contact">Контакты</a></li>
+          {user && <li><Link to="/orders">Мои заказы</Link></li>}
           {isAdmin && <li><Link to="/admin">Админка</Link></li>}
         </ul>
       </nav>
       <div className="header-user">
-        <span className="cart">🛒 Корзина: {cartCount}</span>
+        <Link to="/cart" className="cart">🛒 Корзина ({count})</Link>
         {user ? (
           <>
             <span>

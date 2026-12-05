@@ -26,3 +26,9 @@ test('@smoke прямая ссылка на внутреннюю страниц�
   expect(response.status()).toBe(200);
   await expect(page.getByRole('heading', { name: 'Вход' })).toBeVisible();
 });
+
+test('@smoke корзина открывается', async ({ page }) => {
+  await page.goto('/cart');
+
+  await expect(page.getByRole('heading', { name: 'Корзина' })).toBeVisible();
+});

@@ -3,7 +3,7 @@ import { apiFetch } from '../api';
 import ProductCard from './ProductCard';
 
 // Каталог: загрузка товаров с сервера, поиск, удаление (для админа)
-function Catalog({ isAdmin = false, onAdd }) {
+function Catalog({ isAdmin = false }) {
   const [products, setProducts] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
@@ -68,7 +68,6 @@ function Catalog({ isAdmin = false, onAdd }) {
           <ProductCard
             key={product.id}
             product={product}
-            onAdd={onAdd}
             onDelete={isAdmin ? handleDelete : undefined}
             featured={product.id === 1}
           />

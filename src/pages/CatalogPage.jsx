@@ -2,12 +2,12 @@ import Catalog from '../components/Catalog';
 import ContactForm from '../components/ContactForm';
 import { useAuth } from '../context/AuthContext';
 
-function CatalogPage({ onAdd = () => {} }) {
+function CatalogPage() {
   const { isAdmin } = useAuth();
 
   return (
     <main className="page">
-      <Catalog isAdmin={isAdmin} onAdd={onAdd} />
+      <Catalog isAdmin={isAdmin} />
 
       <aside id="delivery" className="sidebar">
         <h3>Доставка</h3>

@@ -3,9 +3,10 @@ import { Link, Navigate } from 'react-router-dom';
 import { apiFetch } from '../api';
 import ProductForm from '../components/ProductForm';
 import OrdersList from '../components/OrdersList';
+import IncomingOrders from '../components/IncomingOrders';
 import { useAuth } from '../context/AuthContext';
 
-// Админка: добавление товаров и список заявок. Гостя отправляем на вход
+// Админка: добавление товаров, заказы покупателей и оптовые заявки. Гостя отправляем на вход
 function AdminPage() {
   const { user, isAdmin } = useAuth();
   const [orders, setOrders] = useState([]);
@@ -49,6 +50,8 @@ function AdminPage() {
           Товар «{created.name}» добавлен. <Link to="/">Перейти в каталог</Link>
         </p>
       )}
+
+      <IncomingOrders />
 
       <OrdersList orders={orders} error={ordersError} />
     </main>
